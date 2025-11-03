@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block extra_css %}
+<style>
+.dashboard-page .container {
+  background-color: var(--light-color);
+  padding: 30px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border: none;
+  border-radius: 5px;
+}
+
+.dashboard-page h3 {
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin: 10px 0;
+  }
+
+  .dashboard-page .items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dashboard-page .item {
+    width: 300px;
+  }
+
+  .dashboard-page .item img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .dashboard-page .item-description {
+    background-color: #fff;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 5px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+  <div class="container">
+    <h3 class="dashboard-heading text-center">My items</h3>
+    <div class="items-grid">
+      {% for item in items %}
+      <a href="{% url 'items:item' item.id %}">
+        <div class="item">
+          <img src="{{item.image.url}}">
+          <div class="item-description">
+            <h3 class="item-name">{{item.name}}</h3>
+            <p><span class="title">Price: </span> ${{item.price|intcomma}}</p>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

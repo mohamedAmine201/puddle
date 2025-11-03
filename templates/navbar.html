@@ -1,0 +1,20 @@
+<section class="navbar">
+  <div class="container">
+    <h2 class="logo"><a href="{% url 'base:home' %}">Puddle</a></h2>
+    <ul>
+      <li><a href="{% url 'items:new' %}">New item</a></li>
+      <li><a href="{% url 'base:browse' %}">Browse</a></li>
+      {% if not request.user.is_authenticated %}
+      <li><a href="{% url 'accounts:register' %}" class="btn btn-secondary">Sign
+          up</a></li>
+      <li><a href="{% url 'accounts:login' %}"
+          class="btn btn-primary">Login</a></li>
+      {% else %}
+      <li><a href="{% url 'accounts:dashboard' %}"
+          class="btn btn-secondary">Dashboard</a></li>
+      <li><a href="{% url 'accounts:logout' %}"
+          class="btn btn-primary">Logout</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</section>

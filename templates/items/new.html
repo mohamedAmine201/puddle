@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}
+{% if request.reslover_match.url_name == 'new' %}
+New item | Puddle
+{% else %}
+Edit item | Puddle
+{% endif %}
+{% endblock title %}
+
+{% block extra_css %}
+{{block.super}}
+<style>
+.new-item-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 800px;
+}
+
+.item-form {
+  background-color: rgb(243, 244, 246);
+  width: 800px;
+  padding: 20px;
+  border: none;
+  border-radius: 8px;
+}
+
+.item-form .form-heading {
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.item-form .field label {
+  display: block;
+}
+
+.item-form .field .form-control {
+  width: 100%;
+  height: 50px;
+  margin: 10px 0;
+  padding: 20px;
+  border: 1px #ccc solid;
+  border-radius: 8px;
+}
+
+.item-form .field.text .form-control {
+  height: 150px;
+}
+
+.item-form .field.image .form-control {
+  background-color: white;
+}
+
+.item-form .btn {
+  margin-top: 5px;
+  display: block;
+  width: 100%;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="new-item-page">
+  <form class="item-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2 class="form-heading">New item</h2>
+    <div class="field">
+      <label>Category</label>
+      {% render_field form.category class='form-control' %}
+    </div>
+    <div class="field">
+      <label>Name</label>
+      {% render_field form.name class='form-control' %}
+    </div>
+    <div class="field text">
+      <label>Description</label>
+      {% render_field form.description class='form-control' %}
+    </div>
+    <div class="field">
+      <label>Price</label>
+      {% render_field form.price class='form-control' %}
+    </div>
+    <div class="field image">
+      <label>Image</label>
+      {% render_field form.image class='form-control' %}
+    </div>
+    {% if request.resolver_match.url_name == 'edit' %}
+    <div class="field">
+      <label style="display: inline-block; margin: 5px;">Is sold: </label>
+      {% render_field form.is_sold %}
+    </div>
+    {% endif %}
+    <button class="btn btn-secondary" type="submit">Submit</button>
+  </form>
+</div>
+{% endblock content %}

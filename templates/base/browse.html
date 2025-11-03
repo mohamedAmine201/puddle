@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %} {% endblock title %}
+{% block extra_css %}
+<style>
+.browse-page .container {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+}
+
+/* sidebar */
+.browse-page .sidebar {
+  background-color: var(--light-color);
+  padding: 20px;
+}
+
+.browse-page .sidebar .btn {
+  padding: 10px;
+  display: block;
+  width: 100%;
+}
+
+.browse-page .sidebar .form-control {
+  display: block;
+  border: 1px #ccc solid;
+  border-radius: 5px;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+
+.browse-page .sidebar form {
+  padding-bottom: 20px;
+  border-bottom: 1px #ccc solid;
+}
+
+.browse-page .categories h4 {
+  margin-top: 8px;
+}
+
+.browse-page .category-form .btn {
+  margin: 8px;
+}
+
+.browse-page .clear-filter .btn {
+  background-color: rgb(234, 179, 8);
+  color: white;
+  margin: 8px 0;
+  padding: 5px;
+  text-align: center;
+}
+
+
+
+/* items-grid */
+.browse-page .items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: var(--light-color);
+  }
+
+  .browse-page .items-grid a {
+    width: 300px;
+  }
+
+
+  .browse-page .items-grid .item img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .browse-page .items-grid .item-description {
+    background-color: #fff;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 5px;
+  }
+
+
+  /* paginaion */
+  .pagination {
+    background-color: var(--primary-color);
+    color: white;
+    width: 200px;
+    padding: 13px 15px;
+    margin: 15px 0;
+    transform: translateX(120%);
+  }
+  
+  .pagination a {
+    color: white;
+    margin: 0 15px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="browse-page">
+  <div class="container">
+    <div class="sidebar">
+      <form method="get">
+        <input type="text" class="form-control" name="q"
+          placeholder="Find a bike, a chair or car...">
+        <button class="btn btn-secondary" type="submit">Search</button>
+      </form>
+      <div class="categories">
+        <h4 class="text-center">Categories</h4>
+        <form method="get" class="category-form">
+          {% for category in categories %}
+          <button type="submit" name="category"
+            value="{{category.id}}" class="btn">{{category.name}}</button>
+          {% endfor %}
+        </form>
+      </div>
+      <div class="clear-filter">
+        <h4 class="text-center">Clear filters</h4>
+        <a href="{% url 'base:browse' %}" class="btn">Clear</a>
+      </div>
+    </div>
+    <div class="items">
+      <div class="items-grid">
+        {% for item in page_obj %}
+        <a href="{% url 'items:item' item.id %}">
+          <div class="item">
+            <img src="{{item.image.url}}">
+            <div class="item-description">
+              <h3 class="item-name">{{item.name}}</h3>
+              <p><span class="title">Price: </span> ${{item.price|intcomma}}</p>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <div class="pagination">
+        {% if page_obj.has_previous %}
+        <a
+          href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ page_obj.previous_page_number }}">«
+          Prev</a>
+        {% endif %}
+
+        <span>Page {{page_obj.number}} of
+          {{page_obj.paginator.num_pages}}</span>
+
+        {% if page_obj.has_next %}
+        <a
+          href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category }}&{% endif %}page={{ page_obj.next_page_number }}">Next
+          »</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

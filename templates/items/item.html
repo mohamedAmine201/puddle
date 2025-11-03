@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %} {% endblock title %}
+{% block extra_css %}
+<style>
+  /* item */
+  .item-page .item .grid {
+    display: grid;
+    grid-template-columns: 60% 40%;
+  }
+
+  .item-page .item .grid img {
+    width: 70%;
+    margin: auto;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .item-page .item .card .card-heading {
+    font-weight: 500;
+    font-size: 1.4rem;
+    margin: 10px 0;
+  }
+
+  .item-page .item .card p {
+    color: rgb(124, 114, 128);
+    margin: 5px 0;
+  }
+
+  .item-page .item .card .title {
+    display: block;
+    font-weight: bold;
+  }
+
+  .item-page .item .card .btn {
+    margin: 10px 0;
+  }
+
+  /* related items */
+  .item-page .related-items {
+    padding: 20px;
+  }
+
+  .item-page .related-items h3 {
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin: 10px 0;
+  }
+
+  .item-page .related-items .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .item-page .related-items .item img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .item-page .related-items .item-description {
+    background-color: #fff;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 5px;
+  }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="item-page">
+  <div class="item">
+    <div class="container">
+      <div class="grid">
+        <img src="{{item.image.url}}">
+        <div class="card bg-light">
+          <h3 class="card-heading">{{item.name}}</h3>
+          <p><span class="title">Price: </span> ${{item.price|intcomma}}</p>
+          <p><span class="title">Seller: </span> {{item.owner|capfirst}}</p>
+          <p><span class="title">Description: </span> {{item.description}}</p>
+          {% if request.user == item.owner %}
+          <a href="{% url 'items:edit' item.id %}"
+            class="btn btn-secondary">Edit</a>
+          <a href="#" class="btn btn-danger">Delete</a>
+          {% else %}
+          <a href="#" class="btn btn-secondary">Contact seller</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="related-items bg-light">
+    <div class="container">
+      <h3 class="text-center">Related items</h3>
+      <div class="grid">
+        {% for item in related_items %}
+        <a href="{% url 'items:item' item.id %}">
+          <div class="item">
+            <img src="{{item.image.url}}">
+            <div class="item-description">
+              <h3 class="item-name">{{item.name}}</h3>
+              <p><span class="title">Price: </span> ${{item.price|intcomma}}</p>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

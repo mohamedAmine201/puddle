@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Welcome | Puddle {% endblock %}
+{% block extra_css %}
+<style>
+/* newest items */
+.home-page .newest-items .container {
+  background-color: var(--light-color);
+  padding: 30px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border: none;
+  border-radius: 5px;
+}
+
+.home-page .container h3 {
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin: 10px 0;
+  }
+
+  .home-page .newest-items .items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .home-page .newest-items .item {
+    width: 300px;
+  }
+
+  .home-page .newest-items .item img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .home-page .newest-items .item-description {
+    background-color: #fff;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 5px;
+  }
+
+  /* categories */
+  .home-page .categories .container {
+  background-color: var(--light-color);
+  padding: 30px;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  border: none;
+  border-radius: 5px;
+  }
+
+  .categories .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .categories .category {
+    background-color: #fff;
+    width: 250px;
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+  }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="home-page">
+  <div class="newest-items">
+    <div class="container">
+      <h3 class="text-center">Newest items</h3>
+      <div class="items-grid">
+        {% for item in new_items %}
+        <a href="{% url 'items:item' item.id %}">
+          <div class="item">
+            <img src="{{item.image.url}}">
+            <div class="item-description">
+              <h3 class="item-name">{{item.name}}</h3>
+              <p><span class="title">Price: </span> ${{item.price|intcomma}}</p>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="categories">
+    <div class="container">
+      <h3 class="text-center">Categories</h3>
+      <div class="category-grid">
+        {% for category in categories %}
+        <div class="category">
+          <h3 class="cateogry-name">{{category.name}}</h3>
+          <p>{{category.item_set.count}} items</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
